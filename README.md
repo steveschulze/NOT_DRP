@@ -107,6 +107,26 @@ If multiple spectra are extracted, the script will automatically select the trac
 
 Use the option `--overwrite` if you want to overwrite the previous instance.
 
+For local ALFOSC Grism 4 validation with PypeIt 3.0.0, use explicit trace
+names from each catalogue to inspect rejection cycles.
+
+```bash
+python scripts/coadd_qc.py --input first.fits SPAT0248-SLIT0250-DET01 \
+  --input second.fits SPAT0249-SLIT0250-DET01 --report masks.json
+```
+
+The report follows the default mask updates until a repeat or 20 passes,
+including oscillating input wavelengths and zero-based pixel indices.
+
+The command only writes a new JSON report. It leaves the spectra and
+coaddition settings unchanged. Use flux-calibrated optimal extractions
+of the same target and setup. The stock replay follows the PypeIt 3.0.0
+defaults beyond the normal five passes to diagnose the rejection masks.
+A single input reports `single`. A repeated, unchanged mask gives `stable`,
+a longer repetition gives `cycle`, and no repetition within 20 passes gives
+`limit`. Exposure numbers follow the input order starting at one. Inspect
+the affected wavelengths in the individual spectra before measuring lines.
+
 ## Converting to ASCII
 
 > (pipenv run) scripts/convert_spec1d.py sci/2020-07-07-ZTF20aauoktk/spec1d_ALDg07009.fits datasets/2020-07-07-ZTF20aauoktk.pypeit
